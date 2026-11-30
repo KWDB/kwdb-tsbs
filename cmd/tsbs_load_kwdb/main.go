@@ -47,6 +47,7 @@ func initProgramOptions() (*kwdb.LoadingOptions, load.BenchmarkRunner, *load.Ben
 	opts.Preparesize = viper.GetInt("preparesize")
 	opts.CertDir = viper.GetString("certdir")
 	opts.Partition = viper.GetBool("partition")
+	opts.WMA = viper.GetBool("WMA")
 	loaderConf.HashWorkers = true
 	loaderConf.NoFlowControl = true
 	loaderConf.ChannelCapacity = 50
