@@ -1,9 +1,9 @@
 package kwdb
 
 type LoadingOptions struct {
-	User        string
-	Pass        string
-	Host        string
+	User string
+	Pass string
+	Host string
 	// Hosts is an optional CSV of host:port endpoints. When set, workers
 	// round-robin across endpoints (workerNum % len(endpoints)) and Host/Port
 	// are only used as fallback for bare hosts missing an explicit port.
@@ -18,4 +18,5 @@ type LoadingOptions struct {
 	Preparesize int
 	CertDir     string
 	Partition   bool
+	WMA         bool
 }
