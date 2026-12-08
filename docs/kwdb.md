@@ -39,8 +39,8 @@ An example for the `cpu-only` use case:
 ```bash
 ./bin/tsbs_generate_data --use-case="cpu-only" --seed=123 --scale=100 --log-interval="10s" --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-02-01T00:00:00Z" --format="kwdb" --orderquantity=12 > ./data.dat
 ```
-#### `--use-case` (type: `string`, default: `cpu-only`)
-cpu-only/IoT
+#### `--use-case` (type: `string`, default: ``, required)
+Supported values: `cpu-only`, `iot` (case-sensitive).
 
 #### `--scale` (type: `int`)
 Number of devices, please note that some queries require specifying more than 10 devices to meet the query requirements
@@ -95,14 +95,14 @@ Note: The correspondence between case and insert-type is as follows:
 |----------|-------------|
 | cpu-only | insert      |
 | cpu-only | prepare     |
-| IoT      | insert      |
-| IoT      | prepareiot  |
+| iot      | insert      |
+| iot      | prepareiot  |
 
 #### `--db-name` (type: `string`)
 Database name
 
 #### `--case` (type: `string`, default: `cpu-only`)
-cpu-only/iot
+Supported values: `cpu-only`, `iot` (case-sensitive).
 
 #### `--batch-size/--preparesize` (type: `int`)
 The size of each batch. If --insert-type=prepare, replace --batch-size with --preparesize
@@ -119,8 +119,8 @@ Single node set to false, cluster set to true
 ```bash
 ./bin/tsbs_generate_queries --use-case="cpu-only" --seed=123 --scale=100 --query-type="single-groupby-1-8-1" --format="kwdb" --queries=10 --db-name=benchmark --timestamp-start="2016-01-01T08:00:00Z" --timestamp-end="2016-01-05T00:00:01Z" --prepare=false > ./query.dat
 ```
-#### `--use-case` (type: `string`, default: `cpu-only`)
-Currently only supports cpu-only in devops
+#### `--use-case` (type: `string`, default: ``, required)
+Supported values: `cpu-only`, `iot` (case-sensitive).
 
 #### `--query-type` (type: `string`)
 Query statement

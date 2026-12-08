@@ -35,8 +35,8 @@ tsbs_generate_data 为 KWDB 生成的数据采用“伪 CSV”格式。每行表
 ./bin/tsbs_generate_data --use-case="cpu-only" --seed=123 --scale=100 --log-interval="10s" --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-02-01T00:00:00Z" --format="kwdb" --orderquantity=12 > ./data.dat
 ```
 
-#### `--use-case` （类型：`string`，默认值：`cpu-only`）
-cpu-only/IoT
+#### `--use-case` （类型：`string`，默认值：`空`，必填）
+可选值：`cpu-only`、`iot`（严格区分大小写）。
 
 #### `--scale` （类型：`int`）
 设备数量。注意：部分查询需至少 10 台设备才能满足条件
@@ -93,15 +93,15 @@ KWDB 服务器端口。
 |----------|-------------|
 | cpu-only | insert      |
 | cpu-only | prepare     |
-| ioT      | insert      |
-| ioT      | prepareiot  |
+| iot      | insert      |
+| iot      | prepareiot  |
 
 
 #### `--db-name` （类型：`string`）
 目标数据库名。
 
 #### `--case` （类型：`string`，默认值：`cpu-only`）
-cpu-only/iot
+可选值：`cpu-only`、`iot`（严格区分大小写）。
 
 #### `--batch-size/--preparesize` （类型：`int`）
 每批次写入的数据量。若使用 --insert-type=prepare，需替换为 --preparesize。
@@ -118,8 +118,8 @@ cpu-only/iot
 ./bin/tsbs_generate_queries --use-case="cpu-only" --seed=123 --scale=100 --query-type="single-groupby-1-8-1" --format="kwdb" --queries=10 --db-name=benchmark --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-01-05T00:00:01Z" --prepare=false > ./query.dat
 ```
 
-#### `--use-case` （类型：`string`，默认值：`cpu-only`）
-cpu-only/IoT
+#### `--use-case` （类型：`string`，默认值：`空`，必填）
+可选值：`cpu-only`、`iot`（严格区分大小写）。
 
 #### `--query-type` （类型：`string`）
 查询类型
