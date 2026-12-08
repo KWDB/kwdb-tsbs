@@ -32,35 +32,35 @@ tsbs_generate_data 为 KWDB 生成的数据采用“伪 CSV”格式。每行表
 ---
 ## `tsbs_generate_data`  附加参数
 ```bash
-`--use-case="cpu-only" --seed=123 --scale=100 --log-interval="10s" --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-02-01T00:00:00Z" --format="kwdb" --orderquantity=12`
+./bin/tsbs_generate_data --use-case="cpu-only" --seed=123 --scale=100 --log-interval="10s" --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-02-01T00:00:00Z" --format="kwdb" --orderquantity=12 > ./data.dat
 ```
 
-#### `-use-case` （类型：`string`，默认值：`cpu-only`）
+#### `--use-case` （类型：`string`，默认值：`cpu-only`）
 cpu-only/IoT
 
-#### `-scale` （类型：`int`）
+#### `--scale` （类型：`int`）
 设备数量。注意：部分查询需至少 10 台设备才能满足条件
 
-#### `-log-interval` （类型：`string`）
+#### `--log-interval` （类型：`string`）
 数据采样间隔时间
 
-#### `-timestamp-start` （类型：`string`）
+#### `--timestamp-start` （类型：`string`）
 数据采样开始时间（默认 2016-01-01T00:00:00Z）
 
-#### `-timestamp-end` （类型：`string`）
+#### `--timestamp-end` （类型：`string`）
 数据采样结束时间
 
-#### `-format` （类型：`string`）
+#### `--format` （类型：`string`）
 类型:kwdb
 
-#### `-orderquantity` （类型：`int`，默认值：`12`）
+#### `--orderquantity` （类型：`int`，默认值：`12`）
 设备生成顺序，例如 100 台设备时，format = 12 会首先生成 host_0 到 host_11，接着生成 host_12 到 host_23，依此类推
 
-#### `-outoforder` （类型：`float`，默认值：`0.0`）
+#### `--outoforder` （类型：`float`，默认值：`0.0`）
 设置乱序数据的比例（取值范围：0.0 到 1.0; 0 表示完全按顺序生成数据; 0.1 表示 10% 的数据点乱序; 1表示完全随机乱序）
 只支持cpu-only场景
 
-#### `-outoforderwindow` （类型：`time.Duration`，默认值：`0`）
+#### `--outoforderwindow` （类型：`time.Duration`，默认值：`0`）
 控制乱序数据的时间窗口范围，支持多种时间单位格式（如：60s、1m、1h等）
 (0s 表示不启用乱序，按时间顺序生成; 60s 表示允许数据在 60s 时间范围内乱序)
 只支持cpu-only场景，实际乱序程度还受 outoforder 参数的控制
@@ -68,23 +68,23 @@ cpu-only/IoT
 ---
 ## `tsbs_load_kwdb` 附加参数
 ```bash
-` --file=./data.dat --user=root --pass=1234 --host=127.0.0.1 --port=26257 --insert-type=insert --db-name=benchmark --case=cpu-only --batch-size=1000 --workers=12 --partition=false `
+./bin/tsbs_load_kwdb --file=./data.dat --user=root --pass=1234 --host=127.0.0.1 --port=26257 --insert-type=insert --db-name=benchmark --case=cpu-only --batch-size=1000 --workers=12 --partition=false
 ```
 
 ### 连接相关
-#### `-user` （类型：`string`，默认值：`root`）
+#### `--user` （类型：`string`，默认值：`root`）
 KWDB 登录用户名。
 
-#### `-pass` （类型：`string`，默认值：`空`）
+#### `--pass` （类型：`string`，默认值：`空`）
 用户密码。
 
-#### `-host` （类型：`string`）
+#### `--host` （类型：`string`）
 KWDB 服务器地址。
 
-#### `-port` （类型：`int`，默认值：`26257`）
+#### `--port` （类型：`int`，默认值：`26257`）
 KWDB 服务器端口。
 
-#### `-insert-type` （类型：`string`）
+#### `--insert-type` （类型：`string`）
 可选值：insert、prepare 或 prepareiot。
 
 注：case 与 insert-type 的对应关系如下：
@@ -97,32 +97,34 @@ KWDB 服务器端口。
 | ioT      | prepareiot  |
 
 
-#### `-db-name` （类型：`string`）
+#### `--db-name` （类型：`string`）
 目标数据库名。
 
-#### `-case` （类型：`string`，默认值：`cpu-only`）
+#### `--case` （类型：`string`，默认值：`cpu-only`）
 cpu-only/iot
 
-#### `-batch-size/-preparesize` （类型：`int`）
+#### `--batch-size/--preparesize` （类型：`int`）
 每批次写入的数据量。若使用 --insert-type=prepare，需替换为 --preparesize。
 
-#### `-workers` （类型：`int`）
+#### `--workers` （类型：`int`）
 并发写入数，建议与 tsbs_generate_data 的 orderquantity 保持一致。
 
-#### `-partition` （类型：`bool`）
+#### `--partition` （类型：`bool`）
 单节点设为 false，集群设为 true。
 
 ---
 ## `tsbs_generate_queries` 附加参数
-`--use-case="cpu-only" --seed=123 --scale=100 --query-type="single-groupby-1-8-1" --format="kwdb" --queries=10 --db-name=benchmark --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-01-05T00:00:01Z" --prepare=false`
+```bash
+./bin/tsbs_generate_queries --use-case="cpu-only" --seed=123 --scale=100 --query-type="single-groupby-1-8-1" --format="kwdb" --queries=10 --db-name=benchmark --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-01-05T00:00:01Z" --prepare=false > ./query.dat
+```
 
-#### `-use-case` （类型：`string`，默认值：`cpu-only`）
+#### `--use-case` （类型：`string`，默认值：`cpu-only`）
 cpu-only/IoT
 
-#### `-query-type` （类型：`string`）
+#### `--query-type` （类型：`string`）
 查询类型
 
-#### `-prepare` （类型：`bool`, default: `false`）
+#### `--prepare` （类型：`bool`, default: `false`）
 是否使用模板查询
 
 ##### cpu-only
@@ -160,27 +162,29 @@ cpu-only/IoT
 | daily-activity                    | Get the number of hours truck has been active (vs. out-of-commission) per day per fleet |
 | breakdown-frequency               | Calculate breakdown frequency by truck model                                            |
 
-#### `-queries` （类型：`int`）
+#### `--queries` （类型：`int`）
 生成的查询总数。
 
 ---
 ## `tsbs_run_queries_kwdb` 附加参数
-`--file=./query.dat --host=127.0.0.1 --port=26257 --user=root --pass=1234 -workers=1 --prepare=false --query-type="single-groupby-1-8-1"`
+```bash
+./bin/tsbs_run_queries_kwdb --file=./query.dat --host=127.0.0.1 --port=26257 --user=root --pass=1234 --workers=1 --prepare=false --query-type="single-groupby-1-8-1"
+```
 
-#### `-user` （类型：`string`，默认值：`root`）
+#### `--user` （类型：`string`，默认值：`root`）
 KWDB 登录用户名。
 
-#### `-pass` （类型：`string`，默认值：`空`）
+#### `--pass` （类型：`string`，默认值：`空`）
 用户密码。
 
-#### `-host` （类型：`string`）
+#### `--host` （类型：`string`）
 KWDB 服务器地址。
 
-#### `-port` （类型：`int`，默认值：`26257`）
+#### `--port` （类型：`int`，默认值：`26257`）
 KWDB 服务器端口。
 
-#### `-query-type` （类型：`string`）
+#### `--query-type` （类型：`string`）
 查询类型
 
-#### `-prepare` （类型：`bool`）
+#### `--prepare` （类型：`bool`）
 是否使用模板查询(和产生查询时prepare保持一致)
