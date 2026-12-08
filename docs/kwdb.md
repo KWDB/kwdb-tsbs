@@ -37,33 +37,33 @@ An example for the `cpu-only` use case:
 ---
 ## `tsbs_generate_data` Additional Flags
 ```bash
-`--use-case="cpu-only" --seed=123 --scale=100 --log-interval="10s"  --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-02-01T00:00:00Z"  --format="kwdb" --orderquantity=12`
+./bin/tsbs_generate_data --use-case="cpu-only" --seed=123 --scale=100 --log-interval="10s" --timestamp-start="2016-01-01T00:00:00Z" --timestamp-end="2016-02-01T00:00:00Z" --format="kwdb" --orderquantity=12 > ./data.dat
 ```
-#### `-use-case` (type: `string`, default: `cpu-only`)
+#### `--use-case` (type: `string`, default: `cpu-only`)
 cpu-only/IoT
 
-#### `-scale` (type: `int`)
+#### `--scale` (type: `int`)
 Number of devices, please note that some queries require specifying more than 10 devices to meet the query requirements
 
-#### `-log-interval` (type: `string`)
+#### `--log-interval` (type: `string`)
 Sampling interval time
 
-#### `-timestamp-start` (type: `string`)
+#### `--timestamp-start` (type: `string`)
 Start time of data sampling, default 2016-01-01T00:00:00Z
 
-#### `-timestamp-end` (type: `string`)
+#### `--timestamp-end` (type: `string`)
 End time of data sampling
 
-#### `-format` (type: `string`)
+#### `--format` (type: `string`)
 type:kwdb
 
-#### `-orderquantity` (type: `int`, default: `12`)
+#### `--orderquantity` (type: `int`, default: `12`)
 Number of devices generated first, for example for 100 devices, format = 12 first generate data from host_0 to host_11, then generate data from host_12 to host_23, and so on
 
-#### `-outoforder` (type: `float`, default value: `0.0`)
+#### `--outoforder` (type: `float`, default value: `0.0`)
 Set the proportion of out of order data (value range: 0.0 to 1.0; 0 represents generating data completely in order; 0.1 represents 10% of data points out of order; 1 represents completely random out of order)
 Only cpu-only scenarios are supported
-#### `-outoforderwindow` (type: `time.Duration`, default value: `0`)
+#### `--outoforderwindow` (type: `time.Duration`, default value: `0`)
 Control the time window range of out of order data and support multiple time unit formats (such as 60s, 1m, 1h, etc.)
 (0s means not enabling out of order, generate in chronological order; 60s means allowing data to be out of order within the 60s time range
 Only cpu-only scenarios are supported, the actual degree of disorder is also controlled by the outoforder parameter
@@ -71,22 +71,22 @@ Only cpu-only scenarios are supported, the actual degree of disorder is also con
 ---
 ## `tsbs_load_kwdb` Additional Flags
 ```bash
-` --file=./data.dat --user=root --pass=1234 --host=127.0.0.1 --port=26257 --insert-type=insert --db-name=benchmark --case=cpu-only --batch-size=1000 --workers=12 --partition=false`
+./bin/tsbs_load_kwdb --file=./data.dat --user=root --pass=1234 --host=127.0.0.1 --port=26257 --insert-type=insert --db-name=benchmark --case=cpu-only --batch-size=1000 --workers=12 --partition=false
 ```
 ### connection related
-#### `-user` (type: `string`, default: `root`)
+#### `--user` (type: `string`, default: `root`)
 User to connect to kwdb me
 
-#### `-pass` (type: `string`, default: ``)
+#### `--pass` (type: `string`, default: ``)
 Password for user connecting to kwdb me
 
-#### `-host` (type: `string`)
+#### `--host` (type: `string`)
 Hostname of the kwdb server.
 
-#### `-port` (type: `int`, default: `26257`)
+#### `--port` (type: `int`, default: `26257`)
 Port of the kwdb server.
 
-#### `-insert-type` (type: `string`)
+#### `--insert-type` (type: `string`)
 Optional as `insert, prepare, prepareiot`
 
 Note: The correspondence between case and insert-type is as follows:
@@ -98,34 +98,34 @@ Note: The correspondence between case and insert-type is as follows:
 | IoT      | insert      |
 | IoT      | prepareiot  |
 
-#### `-db-name` (type: `string`)
+#### `--db-name` (type: `string`)
 Database name
 
-#### `-case` (type: `string`, default: `cpu-only`)
+#### `--case` (type: `string`, default: `cpu-only`)
 cpu-only/iot
 
-#### `-batch-size/-preparesize` (type: `int`)
+#### `--batch-size/--preparesize` (type: `int`)
 The size of each batch. If --insert-type=prepare, replace --batch-size with --preparesize
 
-#### `-workers` (type: `int`)
+#### `--workers` (type: `int`)
 
 The number of concurrent writes, recommend keeping the orderquantity consistent with tsbs_generate_data
 
-#### `-partition` (type: `bool`)
+#### `--partition` (type: `bool`)
 Single node set to false, cluster set to true
 
 ---
 ## `tsbs_generate_queries` Additional Flags
 ```bash
-`--use-case="cpu-only" --seed=123 --scale=100 --query-type="single-groupby-1-8-1" --format="kwdb" --queries=10 --db-name=benchmark  --timestamp-start="2016-01-01T08:00:00Z"  --timestamp-end="2016-01-05T00:00:01Z" --prepare=false`
+./bin/tsbs_generate_queries --use-case="cpu-only" --seed=123 --scale=100 --query-type="single-groupby-1-8-1" --format="kwdb" --queries=10 --db-name=benchmark --timestamp-start="2016-01-01T08:00:00Z" --timestamp-end="2016-01-05T00:00:01Z" --prepare=false > ./query.dat
 ```
-#### `-use-case` (type: `string`, default: `cpu-only`)
+#### `--use-case` (type: `string`, default: `cpu-only`)
 Currently only supports cpu-only in devops
 
-#### `-query-type` (type: `string`)
+#### `--query-type` (type: `string`)
 Query statement
 
-#### `-prepare` （类型：`bool`, default: `false`）
+#### `--prepare` （类型：`bool`, default: `false`）
 Whether to use prepare query, the default value is false
 
 ##### cpu-only
@@ -164,28 +164,28 @@ Whether to use prepare query, the default value is false
 | breakdown-frequency               | Calculate breakdown frequency by truck model                                            |
 
 
-#### `-queries` (type: `int`)
+#### `--queries` (type: `int`)
 Total number of queries
 
 ---
 ## `tsbs_run_queries_kwdb` Additional Flags
 ```bash
-`--file=./query.dat --host=127.0.0.1 --port=26257 --user=root --pass=1234 -workers=1 --prepare=false --query-type="single-groupby-1-8-1`
+./bin/tsbs_run_queries_kwdb --file=./query.dat --host=127.0.0.1 --port=26257 --user=root --pass=1234 --workers=1 --prepare=false --query-type="single-groupby-1-8-1"
 ```
-#### `-user` (type: `string`, default: `root`)
+#### `--user` (type: `string`, default: `root`)
 User to connect to kwdb
 
-#### `-pass` (type: `string`, default: ``)
+#### `--pass` (type: `string`, default: ``)
 Password for user connecting to kwdb
 
-#### `-host` (type: `string`)
+#### `--host` (type: `string`)
 Hostname of the kwdb server.
 
-#### `-port` (type: `int`, default: `26257`)
+#### `--port` (type: `int`, default: `26257`)
 Port of the kwdb server.
 
-#### `-query-type` （类型：`string`）
+#### `--query-type` （类型：`string`）
 Query statement
 
-#### `-prepare` （类型：`bool`）
+#### `--prepare` （类型：`bool`）
 Whether to use prepare query (consistent with prepare when generating query)
