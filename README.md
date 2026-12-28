@@ -52,22 +52,28 @@ workspace="$GOPATH/src/gitee.com/kwdb" scripts/tsbs_kwdb.sh
 ```
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parameter description<br>
 &nbsp;&nbsp;&nbsp;&nbsp;workspace：The path to the KWDB working directory. For more parameter configurations of automated testing scripts, please refer to the detailed annotation instructions in the script file.
-* After the operation is completed, the relevant files are generated as follows
-```bash
+* Example output with the default settings
+```text
 kwdb-tsbs/
-├── load_data/          # Generated imported data
-├── query_data/         # Generated query data
-└── reports/            # Test result
-    └── YMD_HMS_scale[scaleNum]_cluster[clusterNum]_insert[insertType]_wal[walSetting]_replica[replicaNum]_dop[degreeOfParallelism]/
-        ├── load_data/  # Insert the results of the test
-        └── query_data/ # Query the results of the test
+├── load_data/          # Generated data for loading
+├── query_data/
+│   └── scale100/       # Generated queries for 100 devices
+└── reports/
+    └── 2026_0101_120000_scale100_cluster1_insertdirect_insert_wal0_replica1_dop8/
+        ├── load_result/   # Load benchmark logs
+        └── query_result/  # Query benchmark logs
+```
+
+The script stores queries in `query_data/scale${scale}/` and names each report directory using the following pattern. The timestamp uses `YYYY_MMDD_HHMMSS`. If `insert_direct` is unset, it expands to an empty string.
+
+```text
+${time}_scale${scale}_cluster${cluster_node_num}_insertdirect${insert_direct}_${insert_type}_wal${wal}_replica${replica_mode}_dop${parallel_degree}
 ```
 
 * Notes
   * Ensure kwdb-tsbs and all dependencies are properly installed
   * Grant execute permission: chmod +x scripts/tsbs_kwdb.sh
   * Refer to script comments for parameter configurations
-  * After the test is completed, a reports file will be generated in the kwdb-tsbs directory to record the test results
 
 ## Documentation
 * KWDB Technical Specifications - Detailed parameters and usage guide:<br>
