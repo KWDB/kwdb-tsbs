@@ -67,6 +67,9 @@ tsbs_generate_data 为 KWDB 生成的数据采用“伪 CSV”格式。每行表
 
 ---
 ## `tsbs_load_kwdb` 附加参数
+
+> **警告：默认导入可能导致数据丢失。** 以下命令会先尝试删除 `benchmark` 数据库，再创建同名数据库。执行前请确认目标实例和库名，仅使用可清空的专用测试库。
+
 ```bash
 ./bin/tsbs_load_kwdb --file=./data.dat --user=root --pass=1234 --host=127.0.0.1 --port=26257 --insert-type=insert --db-name=benchmark --case=cpu-only --batch-size=1000 --workers=12 --partition=false
 ```
@@ -97,8 +100,11 @@ KWDB 服务器端口。
 | iot      | prepareiot  |
 
 
-#### `--db-name` （类型：`string`）
+#### `--db-name` （类型：`string`，默认值：`benchmark`）
 目标数据库名。
+
+#### `--do-create-db` （类型：`bool`，默认值：`true`）
+默认在导入前尝试删除目标数据库，再创建数据库和表。设为 `false` 时，工具跳过删库、建库、建表和设备标签初始化，仍会写入时序数据。请提前准备好匹配的数据库、表和设备标签。
 
 #### `--case` （类型：`string`，默认值：`cpu-only`）
 可选值：`cpu-only`、`iot`（严格区分大小写）。

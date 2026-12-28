@@ -70,6 +70,9 @@ Only cpu-only scenarios are supported, the actual degree of disorder is also con
 
 ---
 ## `tsbs_load_kwdb` Additional Flags
+
+> **Warning: The default load can cause data loss.** The command below attempts to drop the `benchmark` database before recreating it. Verify the target instance and database name before running it. Use only a dedicated test database whose contents you can discard.
+
 ```bash
 ./bin/tsbs_load_kwdb --file=./data.dat --user=root --pass=1234 --host=127.0.0.1 --port=26257 --insert-type=insert --db-name=benchmark --case=cpu-only --batch-size=1000 --workers=12 --partition=false
 ```
@@ -98,8 +101,11 @@ Note: The correspondence between case and insert-type is as follows:
 | iot      | insert      |
 | iot      | prepareiot  |
 
-#### `--db-name` (type: `string`)
-Database name
+#### `--db-name` (type: `string`, default: `benchmark`)
+Name of the target database.
+
+#### `--do-create-db` (type: `bool`, default: `true`)
+By default, the loader attempts to drop the target database before creating the database and tables. When set to `false`, the loader skips database deletion, database and table creation, and device tag initialization. It still writes time-series data. Prepare the matching database, tables, and device tags in advance.
 
 #### `--case` (type: `string`, default: `cpu-only`)
 Supported values: `cpu-only`, `iot` (case-sensitive).
