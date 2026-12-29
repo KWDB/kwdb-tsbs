@@ -131,7 +131,7 @@ Supported values: `cpu-only`, `iot` (case-sensitive).
 #### `--query-type` (type: `string`)
 Query statement
 
-#### `--prepare` （类型：`bool`, default: `false`）
+#### `--prepare` (type: `bool`, default: `false`)
 Whether to use prepare query, the default value is false
 
 ##### cpu-only
@@ -190,8 +190,8 @@ Hostname of the kwdb server.
 #### `--port` (type: `int`, default: `26257`)
 Port of the kwdb server.
 
-#### `--query-type` （类型：`string`）
+#### `--query-type` (type: `string`)
 Query statement
 
-#### `--prepare` （类型：`bool`）
+#### `--prepare` (type: `bool`)
 Whether to use prepare query (consistent with prepare when generating query)
