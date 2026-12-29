@@ -77,7 +77,7 @@ ${time}_scale${scale}_cluster${cluster_node_num}_insertdirect${insert_direct}_${
 
 ## Documentation
 * KWDB Technical Specifications - Detailed parameters and usage guide:<br>
-  kwdb_zh.md [(supplemental docs)](docs/kwdb_zh.md)
+  kwdb.md [(supplemental docs)](docs/kwdb.md)
 * Generic Benchmarking Framework - Cross-database testing methodology<br>
   README.md [(supplemental docs)](docs/README.md)
 
